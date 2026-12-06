@@ -12,7 +12,9 @@
 "hook_sources" = ["src/mods/mario/smash_assets.cpp", "src/mods/mario/smash_audio.cpp"]
 "hook_globs" = ["src/mods/*.c", "src/mods/*.cpp"]
 "exclude_hook_sources" = ["src/mods/tomba2_seamless.c", "src/mods/tomba2_seamless_prepare.cpp", "src/mods/tomba2_seamless_reference.c", "src/mods/tomba2_terrain_execution_hle.c", "src/mods/tomba2_terrain_execution_lle.c"]
-"disabled_mods" = ["psx.enhancement.pgxp"]
+"pgxp" = true
+"native_idle_wait_sites" = ["0x80050CE4", "0x80017FEC", "0x80018034"]
+"excluded_builtin_mods" = ["psx.enhancement.8mb-ram", "psx.enhancement.hd-textures"]
 
 [["build"."implementations"]]
 "name" = "tomba2-resident-loader"
