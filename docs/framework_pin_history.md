@@ -27,7 +27,7 @@ sha=df4bc33
 #     against a split of the validated single-bin dump.
 #   d537423 release hygiene: DEFAULT_BIOS_PATH can no longer bake an absolute
 #     build-machine path into the exe (dev trees resolve via a
-#     psxrecomp-v4/bios upward-search rung); malformed settings.toml warns
+#     psxrecomp/bios upward-search rung); malformed settings.toml warns
 #     loudly and is preserved as settings.toml.bad; package guards refuse
 #     baked BIOS paths and stray BIOS/disc/save/sidecar files in the stage.
 # Also first Tomba2 pin to include the kernel-bless merge 8f23892

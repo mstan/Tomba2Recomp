@@ -1,7 +1,7 @@
 format_version = 5
 id = "tomba2.enhancement.widescreen"
 version = "1.0.0"
-name = "Tomba 2 Widescreen"
+name = "Widescreen"
 author = "mstan"
 description = "Renders Tomba 2 gameplay with a wider field of view using its game-specific projection, culling, backdrop, and object-participation hooks."
 resolver = "declarative"
@@ -17,7 +17,7 @@ disc_sha256 = "56bb2164df4e49acce2560acca7ce90829bec0762f53a12ad8e2008ff0f6fada"
 
 [[feature]]
 id = "widescreen"
-name = "Widescreen (Experimental)"
+name = "Widescreen"
 description = "Enable Tomba 2's native-wide gameplay rendering and choose a fixed or resize-driven aspect."
 group = "Display"
 default_enabled = true
@@ -41,7 +41,7 @@ label = "21:9"
 
 [[option.choice]]
 value = "adaptive"
-label = "Adaptive"
+label = "Fit to screen"
 
 [[plugin]]
 feature = "widescreen"

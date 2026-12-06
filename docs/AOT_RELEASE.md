@@ -1,6 +1,6 @@
 # Original-disc AOT releases
 
-Both regions consume the shared psxrecomp [AOT pipeline](../psxrecomp-v4/docs/AOT_SHARDING.md).
+Both regions consume the shared psxrecomp [AOT pipeline](../psxrecomp/docs/AOT_SHARDING.md).
 Game-owned profiles `aot/usa.json` and `aot/ita.json` contain disc identities,
 loader instructions, filename tables, source addresses and composition facts.
 Extraction, identification methods, compilation and auditing live in psxrecomp.
@@ -23,8 +23,8 @@ The USA Windows ZIP and Linux AppImage use the shared packager and the title’s
 `packaging/release.toml` configuration.
 
 ```powershell
-& 'C:/msys64/mingw64/bin/python.exe' psxrecomp-v4/tools/package_title_release.py --channel public --platform all --jobs 2
-& 'C:/msys64/mingw64/bin/python.exe' psxrecomp-v4/tools/package_title_release.py --channel playtest --platform all --jobs 2
+& 'C:/msys64/mingw64/bin/python.exe' psxrecomp/tools/package_title_release.py --channel public --platform all --jobs 2
+& 'C:/msys64/mingw64/bin/python.exe' psxrecomp/tools/package_title_release.py --channel playtest --platform all --jobs 2
 ```
 
 The command records source and artifact identities in `RELEASE_MANIFEST.json`
@@ -48,7 +48,7 @@ established Italian release commands until the shared configuration has passed
 its original-disc checks.
 
 ```powershell
-./tools/package_release.ps1 -Variant ita -BuildDir build-release-ita
+Shared developer entry: `python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN`.
 ```
 
 `-RecompilerBuildDir` selects a build directory inside `psxrecomp-v4`.
@@ -56,7 +56,7 @@ its original-disc checks.
 `-Version` overrides the default in `packaging/release/VERSION`.
 
 ```sh
-bash tools/package_appimage.sh --variant ita --build-dir /path/to/build-ita
+Shared developer entry: `python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN`.
 ```
 
 Linux builds use the native Linux compiler and separate regional runtime build
@@ -70,8 +70,8 @@ No pair count from an earlier release is treated as an acceptance threshold.
 For extraction-only discovery:
 
 ```sh
-python psxrecomp-v4/tools/aot_overlay_pipeline.py extract --profile aot/usa.json --game-toml game.toml --recompiler RECOMPILER --work-dir build-aot-inputs
-python psxrecomp-v4/tools/aot_overlay_pipeline.py extract --profile aot/ita.json --game-toml game_ita.toml --recompiler RECOMPILER --work-dir build-aot-inputs-ita
+python psxrecomp/tools/aot_overlay_pipeline.py extract --profile aot/usa.json --game-toml game.toml --recompiler RECOMPILER --work-dir build-aot-inputs
+python psxrecomp/tools/aot_overlay_pipeline.py extract --profile aot/ita.json --game-toml game_ita.toml --recompiler RECOMPILER --work-dir build-aot-inputs-ita
 ```
 
 Generated recipes and code contain game bytes and remain private. Keep the

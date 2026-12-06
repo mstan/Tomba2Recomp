@@ -4,7 +4,7 @@ schema = 1
 name = "Tomba2Recomp"
 display_name = "Tomba! 2 - The Evil Swine Return"
 exe_name = "Tomba2Recomp"
-version_file = "packaging/release/VERSION"
+version_file = "VERSION"
 game_toml = "game.toml"
 player_game_toml = "packaging/release/game.toml"
 runtime_target = "psx-runtime"
@@ -15,7 +15,7 @@ launcher_boxart = "recomp/launcher/boxart.tga"
 regenerate = true
 pgo_train_frames = 600
 cmake_args = [
-  "-DPSX_EXECUTION_PROFILE=ENHANCED", "-DPSX_NATIVE_KERNEL=OFF", "-DPSX_PGXP_VARIANT=OFF",
+    "-DPSX_PGXP_VARIANT=OFF",
   "-DPSX_SETUP_WIZARD=OFF", "-DPSX_NETPLAY=OFF",
   "-DPSX_MOD_DEVELOPER_CHANNEL=OFF", "-DTOMBA2_BUILD_ITALIAN_RUNTIME=OFF"
 ]
@@ -27,7 +27,7 @@ profile = "aot/usa.json"
 cps = true
 
 [overlay_toolchain]
-ship = true
+ship = false
 
 [diagnostics]
 game_id = "SCUS-94454"
@@ -40,7 +40,6 @@ files = ["README.md", "LICENSE", "PERMISSIONS.md", "RELEASE_NOTES.md",
   {from = "packaging/release/input.ini", to = "input.ini"}]
 
 [linux]
-app_run = "psxrecomp-v4/tools/new_project_layout/templates/AppRun.in"
 desktop_file = "packaging/linux/io.github.mstan.Tomba2Recomp.desktop"
 icon = "recomp/launcher/boxart.tga"
 payload_dir = "tomba2recomp"

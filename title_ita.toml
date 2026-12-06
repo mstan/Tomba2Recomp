@@ -1,0 +1,21 @@
+"inherits" = "title.toml"
+
+["title"]
+"target" = "psx-runtime-ita"
+"executable" = "Tombi2Recomp-ita"
+"window_title" = "Tombi! 2 (Italian)"
+"game_config" = "game_ita.toml"
+"preloaded_mods" = "mods/preloaded_ita"
+"enabled_option" = "TOMBA2_BUILD_ITALIAN_RUNTIME"
+"runtime_config_override" = "TOMBA2_ITA_PLAYER_CONFIG"
+"launcher_language" = "it"
+"variants" = []
+
+["build"]
+
+[["build"."implementations"]]
+"name" = "tomba2-resident-loader"
+"contract" = "scus94454-resource-worker-v1"
+"hle_sources" = ["src/mods/tomba2_seamless.c", "src/mods/tomba2_seamless_prepare.cpp"]
+"lle_sources" = ["src/mods/tomba2_seamless_reference.c"]
+"contract_files" = ["src/mods/tomba2_seamless_catalog.inc", "src/mods/tomba2_seamless_textures.inc", "docs/SEAMLESS_LOADING_SPIKE.md"]

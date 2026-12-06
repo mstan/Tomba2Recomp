@@ -11,7 +11,7 @@ stack_base = "0x801FFFF0"
 [recompiler]
 seeds = "seeds/ghidra_funcs.txt"
 # bios_thunks = "seeds/tomba2_bios_thunks.txt"  # optional; add once inventoried
-out_dir = "generated"
+out_dir = "build/generated/game"
 strict = true
 mod_function_entry_funcs = [
     "0x8003F9A8", "0x8003FA44", "0x8008179C", "0x8003D0BC", "0x80036240", "0x800368D0", "0x80035FAC", "0x800349A4", "0x80057FD4", "0x80067EF4", "0x8003CDD8", "0x8005950C", "0x800574E0", "0x80069858", "0x80058648", "0x8006AE28", "0x8006BB6C", "0x8006C478", "0x800376EC", "0x8007E938", "0x80074590", "0x8004FA38"

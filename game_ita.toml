@@ -10,7 +10,7 @@ stack_base = "0x801FFFF0"
 
 [recompiler]
 seeds = "seeds/ghidra_funcs_ita.txt"
-out_dir = "generated_ita"
+out_dir = "build/generated/ita"
 strict = true
 
 [runtime]
@@ -71,7 +71,7 @@ overlay_native_block = [
 # itself (a relative Windows exe path isn't resolved against the child cwd).
 # This hot computed-dispatch routine has no stable callable boundary in the
 # surrounding overlay, so keep it in the isolated fragment failure domain.
-overlay_autocompile_cmd = "py -3 psxrecomp-v4/tools/compile_overlays.py --captures build-t2/overlay_captures.json --game-toml game_ita.toml --recompiler psxrecomp-v4/recompiler/build/psxrecomp-game.exe --runtime-include psxrecomp-v4/runtime/include --out-dir build-t2/cache --force-interior 0x8008D030 && py -3 psxrecomp-v4/tools/coverage_vault.py merge --vault ../_coverage_vault/SCES-02686 --captures build-t2/overlay_captures.json --cache build-t2/cache/SCES-02686"
+overlay_autocompile_cmd = "py -3 psxrecomp/tools/compile_overlays.py --captures build-t2/overlay_captures.json --game-toml game_ita.toml --recompiler psxrecomp/recompiler/build/psxrecomp-game.exe --runtime-include psxrecomp/runtime/include --out-dir build-t2/cache --force-interior 0x8008D030 && py -3 psxrecomp/tools/coverage_vault.py merge --vault ../_coverage_vault/SCES-02686 --captures build-t2/overlay_captures.json --cache build-t2/cache/SCES-02686"
 
 # Tomba 2 is a d-pad platformer. Real PS1 hardware powers a DualShock up in
 # DIGITAL mode (analog LED off, controller id 0x41) and Tomba 2's pad driver

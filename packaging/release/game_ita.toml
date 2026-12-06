@@ -10,7 +10,7 @@ stack_base = "0x801FFFF0"
 
 [recompiler]
 seeds = "seeds/ghidra_funcs_ita.txt"
-out_dir = "generated_ita"
+out_dir = "build/generated/ita"
 strict = true
 
 [runtime]
