@@ -48,7 +48,7 @@ established Italian release commands until the shared configuration has passed
 its original-disc checks.
 
 ```powershell
-Shared developer entry: `python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN`.
+python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN
 ```
 
 `-RecompilerBuildDir` selects a build directory inside `psxrecomp-v4`.
@@ -56,7 +56,7 @@ Shared developer entry: `python psxrecomp/tools/package_title_release.py package
 `-Version` overrides the default in `packaging/release/VERSION`.
 
 ```sh
-Shared developer entry: `python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN`.
+python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN
 ```
 
 Linux builds use the native Linux compiler and separate regional runtime build
