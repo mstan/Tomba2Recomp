@@ -1,0 +1,31 @@
+["title"]
+"executable" = "Tomba2Recomp"
+"window_title" = "Tomba! 2"
+"diagnostics_id" = "tomba2.diagnostics"
+"variants" = ["title_ita.toml"]
+"enabled_option" = "TOMBA2_BUILD_USA_RUNTIME"
+"cover" = "recomp/launcher/boxart.tga"
+"widescreen_mod" = "tomba2.enhancement.widescreen"
+
+["build"]
+"netplay" = false
+"hook_sources" = ["src/mods/mario/smash_assets.cpp", "src/mods/mario/smash_audio.cpp"]
+"hook_globs" = ["src/mods/*.c", "src/mods/*.cpp"]
+"exclude_hook_sources" = ["src/mods/tomba2_seamless.c", "src/mods/tomba2_seamless_prepare.cpp", "src/mods/tomba2_seamless_reference.c", "src/mods/tomba2_terrain_execution_hle.c", "src/mods/tomba2_terrain_execution_lle.c"]
+"pgxp" = true
+"native_idle_wait_sites" = ["0x80050CE4", "0x80017FEC", "0x80018034"]
+"excluded_builtin_mods" = ["psx.enhancement.8mb-ram", "psx.enhancement.hd-textures"]
+
+[["build"."implementations"]]
+"name" = "tomba2-resident-loader"
+"contract" = "scus94454-resource-worker-v1"
+"hle_sources" = ["src/mods/tomba2_seamless.c", "src/mods/tomba2_seamless_prepare.cpp"]
+"lle_sources" = ["src/mods/tomba2_seamless_reference.c"]
+"contract_files" = ["src/mods/tomba2_seamless_catalog.inc", "src/mods/tomba2_seamless_textures.inc", "docs/SEAMLESS_LOADING_SPIKE.md"]
+
+[["build"."implementations"]]
+"name" = "tomba2-resident-terrain"
+"contract" = "scus94454-area0-packet-v1"
+"hle_sources" = ["src/mods/tomba2_terrain_execution_hle.c"]
+"lle_sources" = ["src/mods/tomba2_terrain_execution_lle.c"]
+"contract_files" = ["src/mods/tomba2_terrain_execution.h", "src/mods/tomba2_terrain_visibility_plugin.c", "docs/RESIDENT_TERRAIN_EXECUTION.md"]

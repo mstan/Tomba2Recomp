@@ -113,7 +113,7 @@ from PowerShell with profile/login behavior disabled.
 Regenerate after hook-list changes; never edit generated C:
 
 ```powershell
-& './psxrecomp-v4/recompiler/build/psxrecomp-game.exe' --config game.toml
+& './psxrecomp/recompiler/build/psxrecomp-game.exe' --config game.toml
 & 'C:/msys64/mingw64/bin/cmake.exe' --build build-mario --target psx-runtime --parallel 2
 ```
 

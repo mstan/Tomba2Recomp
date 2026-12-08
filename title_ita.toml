@@ -1,0 +1,19 @@
+"inherits" = "title.toml"
+
+["title"]
+"target" = "psx-runtime-ita"
+"executable" = "Tombi2Recomp-ita"
+"window_title" = "Tombi! 2 (Italian)"
+"game_config" = "game_ita.toml"
+"preloaded_mods" = "mods/preloaded_ita"
+"enabled_option" = "TOMBA2_BUILD_ITALIAN_RUNTIME"
+"runtime_config_override" = "TOMBA2_ITA_PLAYER_CONFIG"
+"launcher_language" = "it"
+"variants" = []
+"widescreen_mod" = "tombi2.enhancement.widescreen"
+
+["build"]
+
+"pgxp" = false
+"native_idle_wait_sites" = []
+"excluded_builtin_mods" = []

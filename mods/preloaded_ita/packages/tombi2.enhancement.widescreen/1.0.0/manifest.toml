@@ -1,7 +1,7 @@
 format_version = 5
 id = "tombi2.enhancement.widescreen"
 version = "1.0.0"
-name = "Widescreen di Tombi! 2"
+name = "Widescreen"
 author = "mstan"
 description = "Renderizza il gameplay di Tombi! 2 con un campo visivo piu ampio usando gli hook specifici della versione italiana per proiezione, culling, fondali e modelli."
 resolver = "declarative"
@@ -13,10 +13,10 @@ disc_sha256 = "b9c8ff05f265f2ec359bc559b0731109de15c0a0d0d036b0da23ddbf98a19188"
 
 [[feature]]
 id = "widescreen"
-name = "Widescreen (sperimentale)"
+name = "Widescreen"
 description = "Abilita il rendering nativo widescreen del gameplay e scegli un rapporto fisso o adattivo."
 group = "Schermo"
-default_enabled = false
+default_enabled = true
 
 [[option]]
 feature = "widescreen"
@@ -25,7 +25,7 @@ label = "Rapporto schermo"
 description = "Adattivo segue la dimensione della finestra da 4:3 fino a 21:9."
 group = "Schermo"
 type = "choice"
-default = "16:9"
+default = "adaptive"
 
 [[option.choice]]
 value = "16:9"
@@ -37,7 +37,7 @@ label = "21:9"
 
 [[option.choice]]
 value = "adaptive"
-label = "Adattivo"
+label = "Fit to screen"
 
 [[plugin]]
 feature = "widescreen"
