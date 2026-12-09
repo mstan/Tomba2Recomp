@@ -37,6 +37,7 @@ replay_helper = true
 [payload]
 start_here = "packaging/release/START_HERE.txt"
 files = ["README.md", "LICENSE", "PERMISSIONS.md", "RELEASE_NOTES.md",
+  "recomplauncher.json",
   {from = "packaging/release/input.ini", to = "input.ini"}]
 
 [linux]
