@@ -1,0 +1,52 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Tomba! 2 - The Evil Swine Return",
+  "repo": "mstan/Tomba2Recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Tomba! 2 disc of the USA release (SCUS-94454): pick the .cue file, with its .bin tracks beside it, or a .chd.",
+      "help": "Keep the original bin/cue or a CHD made from it. A 2048-byte .iso loses the disc's movie and music sectors.",
+      "formats": [{ "type": "file", "extensions": ["cue", "chd", "bin"] }],
+      "check": { "ids": ["SCUS-94454"] }
+    }
+  ],
+  "start": {
+    "program": ["Tomba2Recomp.exe", "Tomba2Recomp-linux-x86_64.AppImage"],
+    "args": ["--disc", "{input:game}"],
+    "env": {
+      "TOMBA2_RECOMP_DATA_DIR": "{data}",
+      "TOMBA2_SEAMLESS_CACHE": "{data}/cache/seamless",
+      "PSX_RESIDENT_CACHE": "{data}/cache/resident",
+      "XDG_CACHE_HOME": "{data}/cache"
+    }
+  },
+  "saves": ["{install}/saves", "{data}/saves"],
+  "folders": {
+    "saves": [
+      { "path": "{data}/saves", "if": "{install}/AppRun" },
+      { "path": "{install}/saves" }
+    ],
+    "mods": [
+      { "path": "{data}/mods", "if": "{install}/AppRun" },
+      { "path": "{install}/mods" }
+    ]
+  },
+  "actions": [
+    { "id": "saves", "label": "Open Saves Folder", "help": "Your memory cards.", "open": "saves" },
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" }
+  ],
+  "settings": [
+    {
+      "id": "launcher",
+      "label": "Game's own launcher",
+      "help": "Its Mods page and video settings open before the game. Skip it to start straight in with your last choices.",
+      "in": "args",
+      "choices": [
+        { "label": "Show it", "args": [] },
+        { "label": "Skip it", "args": ["--no-launcher"] }
+      ]
+    }
+  ]
+}
