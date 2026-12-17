@@ -4,6 +4,8 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <memory>
+#include <recomp_compression.h>
 #include <stdexcept>
 #include <string>
 #include <tuple>
@@ -38,47 +40,6 @@ uint32_t read_le32(const Bytes& b, size_t p) {
     span(b,p,4); return uint32_t(b[p]) | uint32_t(b[p+1])<<8 |
         uint32_t(b[p+2])<<16 | uint32_t(b[p+3])<<24;
 }
-struct Bits {
-    const Bytes& b; size_t bit = 0;
-    uint32_t get(unsigned n) {
-        if (n > 32 || bit > b.size()*8 || n > b.size()*8-bit)
-            invalid("Truncated VPK bitstream");
-        uint32_t v = 0;
-        while(n--) { v = (v<<1) | ((b[bit/8] >> (7-bit%8))&1); ++bit; }
-        return v;
-    }
-};
-struct Tree {
-    struct Node { int left=-1,right=-1; unsigned value=0; };
-    std::vector<Node> nodes; int root=-1;
-    explicit Tree(Bits& bits) {
-        std::vector<int> stack;
-        for (unsigned count=0; count<511; ++count) {
-            bool branch=bits.get(1)!=0;
-            if (branch && stack.size()==1) { root=stack.back(); return; }
-            Node node;
-            if (branch) {
-                if (stack.size()<2) invalid("Invalid VPK Huffman tree");
-                node.right=stack.back(); stack.pop_back();
-                node.left=stack.back(); stack.pop_back();
-            } else {
-                node.value=bits.get(8);
-                if(node.value>32) invalid("Invalid VPK code width");
-            }
-            stack.push_back(int(nodes.size())); nodes.push_back(node);
-        }
-        invalid("VPK Huffman tree exceeds limit");
-    }
-    unsigned get(Bits& bits) const {
-        int index=root;
-        for (unsigned depth=0; depth<256; ++depth) {
-            const Node& n=nodes.at(size_t(index));
-            if(n.left<0) return n.value;
-            index=bits.get(1)?n.right:n.left;
-        }
-        invalid("VPK Huffman tree exceeds depth limit");
-    }
-};
 uint16_t rgba5551(uint16_t n64) {
     // N64 is R5 G5 B5 A1; PS1 is STP B5 G5 R5.
     if (!(n64&1)) return 0;
@@ -91,28 +52,12 @@ uint16_t color(uint32_t rgba) {
 }
 
 Bytes decompress_vpk(const Bytes& input, uint32_t expected_size) {
-    if(input.size()<9 || std::memcmp(input.data(),"vpk0",4) ||
-       be32(input,4)!=expected_size || expected_size>4*1024*1024)
-        invalid("Invalid VPK header/size");
-    Bits bits{input,64}; unsigned method=bits.get(8);
-    if(method>1) invalid("Unsupported VPK method");
-    Tree offsets(bits), lengths(bits);
-    Bytes result; result.reserve(expected_size);
-    while(result.size()<expected_size) {
-        if(!bits.get(1)) { result.push_back(uint8_t(bits.get(8))); continue; }
-        uint32_t value=bits.get(offsets.get(bits));
-        int64_t distance=value;
-        if(method) {
-            uint32_t sub=0;
-            if(value<=2) { sub=value+1; value=bits.get(offsets.get(bits)); }
-            distance=int64_t(value)*4+sub-8;
-        }
-        uint32_t length=bits.get(lengths.get(bits));
-        if(distance<=0 || uint64_t(distance)>result.size() || !length ||
-           length>expected_size-result.size()) invalid("Invalid VPK back-reference");
-        while(length--) result.push_back(result[result.size()-size_t(distance)]);
-    }
-    return result;
+    rcc_buffer result{};
+    if (rcc_decode_v1(RCC_VPK0, input.data(), input.size(), 4u << 20, expected_size,
+                      RCC_ALLOW_EMPTY, &result) != RCC_OK)
+        invalid("Invalid compressed Smash asset or size");
+    std::unique_ptr<rcc_buffer, decltype(&rcc_release_v1)> guard(&result, rcc_release_v1);
+    return result.size ? Bytes(result.data, result.data + result.size) : Bytes{};
 }
 
 Bytes extract_reloc(const Bytes& rom, uint32_t id) {

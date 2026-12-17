@@ -8,6 +8,7 @@
 "widescreen_mod" = "tomba2.enhancement.widescreen"
 
 ["build"]
+"compression" = true
 "netplay" = false
 "hook_sources" = ["src/mods/mario/smash_assets.cpp", "src/mods/mario/smash_audio.cpp"]
 "hook_globs" = ["src/mods/*.c", "src/mods/*.cpp"]
