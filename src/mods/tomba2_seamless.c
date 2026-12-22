@@ -167,6 +167,7 @@ static void tick(void) {
 static void activate(void) {
     const char *s=getenv("TOMBA2_SEAMLESS_TRACE"); trace=s && !strcmp(s,"1");
     ready=tomba2_seamless_prepare();
+    if(ready) psx_mod_declare_loading_service();
 }
 PSX_MOD_CONSTRUCTOR(tomba2_register_seamless) {
     (void)psx_mod_register_activation_plugin("tomba2.seamless",activate);
