@@ -14,13 +14,14 @@
   ],
   "start": {
     "program": ["Tomba2Recomp.exe", "Tomba2Recomp-linux-x86_64.AppImage"],
-    "args": ["--disc", "{input:game}"],
+    "args": ["--no-launcher", "--disc", "{input:game}"],
     "env": {
       "TOMBA2_RECOMP_DATA_DIR": "{data}",
       "TOMBA2_SEAMLESS_CACHE": "{data}/cache/seamless",
       "PSX_RESIDENT_CACHE": "{data}/cache/resident",
       "XDG_CACHE_HOME": "{data}/cache"
-    }
+    },
+    "opens": "game"
   },
   "saves": ["{install}/saves", "{data}/saves"],
   "folders": {
@@ -36,17 +37,5 @@
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "help": "Your memory cards.", "open": "saves" },
     { "id": "mods", "label": "Open Mods Folder", "open": "mods" }
-  ],
-  "settings": [
-    {
-      "id": "launcher",
-      "label": "Game's own launcher",
-      "help": "Its Mods page and video settings open before the game. Skip it to start straight in with your last choices.",
-      "in": "args",
-      "choices": [
-        { "label": "Show it", "args": [] },
-        { "label": "Skip it", "args": ["--no-launcher"] }
-      ]
-    }
   ]
 }
