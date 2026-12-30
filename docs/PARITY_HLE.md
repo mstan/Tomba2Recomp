@@ -18,8 +18,8 @@ The execution receipt records the exact compiled source and executable identity.
 ## Implemented and checked
 
 - OpenGL and 1080p internal target, PGXP compiled into the USA primary build.
-- Native interpolation is omitted from the build and catalog, following the
-  owner's decision to avoid it for the remaining serial reviews.
+- The shared OpenGL Frame interpolation mod is optional and starts off.
+  The retired scene replay plugin remains outside the catalog.
 - Adaptive native widescreen is enabled by default, up to the existing 21:9
   support limit. Existing resident loading, texture decoding and sample
   transfer remain enabled; generic CD-speed and host pacing controls are hidden.
@@ -73,8 +73,9 @@ The Italian title does not enable these USA adapters or this USA replay plugin.
 Use OpenGL / 1080p, adaptive widescreen, texture correction and Seamless Loading.
 In the starting village, check the old man and Evil Pig near the ladder/shop
 while moving the camera, then make an area transition and return. Listen for
-intact music during fast loading and check HUD/dialogue placement. No
-interpolation option should appear. Use normal saves for OpenBIOS; the old
+intact music during fast loading and check HUD/dialogue placement.
+The Mods page offers one Frame interpolation switch. Use normal saves for
+OpenBIOS. The old
 retail-BIOS diagnostic savestate is not a cross-profile compatibility promise.
 The old man's lower body is genuinely behind the foreground hill at the
 diagnostic doorway camera; the regression was the missing visible head/arm.

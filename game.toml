@@ -174,7 +174,7 @@ geometry_correction = true
 perspective_texturing = true
 pgxp_cpu_mode = false
 pgxp_culling = false
-# Native scene interpolation is owned by the game mod.
+# The engine's Frame interpolation mod owns presentation smoothing.
 # Hide the generic Display controls and ignore stale settings.toml values.
 frame_interpolation = false
 frame_interpolation_fps = 0
